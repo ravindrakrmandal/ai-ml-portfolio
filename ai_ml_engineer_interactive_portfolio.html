@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravindra Kumar Mandal | AI/ML Engineer & Data Scientist</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0a0d14',
+                        surface: '#111622',
+                        card: 'rgba(17, 22, 34, 0.72)',
+                        cyanGlow: '#06b6d4',
+                        indigoGlow: '#6366f1',
+                        emeraldGlow: '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0d14;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Utility */
+        .glass {
+            background: rgba(17, 22, 34, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .glass-hover:hover {
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: 0 12px 35px -10px rgba(6, 182, 212, 0.2), 0 0 15px rgba(99, 102, 241, 0.1);
+            transform: translateY(-4px);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #22d3ee 0%, #818cf8 50%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0d14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Hero Canvas */
+        #neural-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Typing Cursor */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Subtle Ambient Blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            opacity: 0.18;
+            pointer-events: none;
+        }
+
+        /* Nav Active Underline */
+        .nav-link.active {
+            color: #22d3ee;
+        }
+        .nav-link.active::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #06b6d4, #6366f1);
+            border-radius: 2px;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Ambient Background Glows -->
+    <div class="blob bg-cyan-500 w-96 h-96 top-[-10%] left-[-5%]"></div>
+    <div class="blob bg-indigo-600 w-[30rem] h-[30rem] bottom-[10%] right-[-10%]"></div>
+    <div class="blob bg-emerald-500 w-80 h-80 top-[45%] left-[35%] opacity-10"></div>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Brand -->
+                <a href="#hero" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        <span class="font-display font-bold text-white text-lg">R</span>
+                    </div>
+                    <span class="font-display font-bold text-lg tracking-tight text-white hidden sm:block">
+                        Ravindra<span class="text-cyan-400">.ai</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#hero" class="nav-link hover:text-cyan-400 transition-colors active">Home</a>
+                    <a href="#skills" class="nav-link hover:text-cyan-400 transition-colors">Skills</a>
+                    <a href="#projects" class="nav-link hover:text-cyan-400 transition-colors">Projects</a>
+                    <a href="#experience" class="nav-link hover:text-cyan-400 transition-colors">Journey</a>
+                    <a href="#contact" class="nav-link hover:text-cyan-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openProfileModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium glass hover:border-cyan-400/50 text-slate-200 flex items-center gap-2 transition-all" title="Edit Profile, Photo & Links">
+                        <i class="fa-solid fa-sliders text-cyan-400"></i>
+                        <span class="hidden sm:inline">Edit Profile</span>
+                    </button>
+                    <a href="#projects" class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-lg shadow-cyan-500/20 transition-all">
+                        Explore Work
+                    </a>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl glass text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 px-4 py-4 space-y-3">
+            <a href="#hero" class="block py-2 text-sm text-slate-200 hover:text-cyan-400">Home</a>
+            <a href="#skills" class="block py-2 text-sm text-slate-200 hover:text-cyan-400">Skills</a>
+            <a href="#projects" class="block py-2 text-sm text-slate-200 hover:text-cyan-400">Projects</a>
+            <a href="#experience" class="block py-2 text-sm text-slate-200 hover:text-cyan-400">Journey</a>
+            <a href="#contact" class="block py-2 text-sm text-slate-200 hover:text-cyan-400">Contact</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+        <canvas id="neural-canvas"></canvas>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Column -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass border border-emerald-500/30 text-emerald-300 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Open to AI/ML & Data Science Opportunities
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+                        Hi, I'm <span id="hero-name" class="text-gradient">Ravindra Kumar Mandal</span>
+                    </h1>
+
+                    <div class="h-8 sm:h-10 flex items-center justify-center lg:justify-start font-mono text-lg sm:text-xl text-cyan-300">
+                        <span class="text-slate-500 mr-2">&gt;</span>
+                        <span id="typing-text"></span><span class="cursor-blink text-cyan-400 ml-0.5">|</span>
+                    </div>
+
+                    <p id="hero-bio" class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Passionate AI/ML Engineer & Data Scientist turning raw data into actionable intelligence using Python, SQL, Power BI, Machine Learning, and NLP. Building scalable analytical pipelines and predictive models.
+                    </p>
+
+                    <!-- Social & CTA Row -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#contact" class="px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-lg shadow-cyan-500/25 flex items-center gap-2 transition-all hover:scale-[1.02]">
+                            <i class="fa-solid fa-paper-plane"></i> Contact Me
+                        </a>
+                        <button onclick="downloadResume()" class="px-5 py-3 rounded-xl font-semibold text-sm glass hover:border-cyan-400/50 text-slate-100 flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-download text-emerald-400"></i> Download / View Resume
+                        </button>
+                        <button onclick="openResumeModal()" class="px-5 py-3 rounded-xl font-semibold text-sm glass border-cyan-500/30 hover:border-cyan-400 text-cyan-300 flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-file-arrow-up text-cyan-400"></i> Update Resume
+                        </button>
+                    </div>
+                    <!-- Live Resume Status Pill -->
+                    <div class="flex items-center justify-center lg:justify-start gap-2 pt-1">
+                        <span id="hero-resume-status" class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-[11px] font-mono text-slate-300 border border-white/10">
+                            <i class="fa-solid fa-file-lines text-emerald-400"></i>
+                            <span id="hero-resume-status-text">Resume: Default CV Summary</span>
+                        </span>
+                        <button onclick="previewResume()" class="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 underline underline-offset-2">
+                            Preview
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a id="hero-github" href="https://github.com/ravindrakrmandal" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl glass flex items-center justify-center text-slate-300 hover:text-white hover:border-cyan-400/50 transition-all" title="GitHub">
+                            <i class="fa-brands fa-github text-xl"></i>
+                        </a>
+                        <a id="hero-linkedin" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl glass flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/50 transition-all" title="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in text-xl"></i>
+                        </a>
+                        <a id="hero-email-link" href="mailto:ravindra.mandal@example.com" class="w-11 h-11 rounded-xl glass flex items-center justify-center text-slate-300 hover:text-emerald-400 hover:border-emerald-400/50 transition-all" title="Email">
+                            <i class="fa-solid fa-envelope text-lg"></i>
+                        </a>
+                        <span class="text-xs text-slate-500 font-mono ml-2 hidden sm:inline">// All edits auto-save locally</span>
+                    </div>
+                </div>
+
+                <!-- Avatar / Photo Upload Column -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative group">
+                        <!-- Animated Outer Ring -->
+                        <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-cyan-500 via-indigo-500 to-emerald-400 opacity-60 blur-md group-hover:opacity-90 transition duration-500"></div>
+                        
+                        <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full overflow-hidden border-2 border-white/15 bg-surface shadow-2xl">
+                            <img id="profile-avatar" src="https://placehold.co/400x400/111622/22d3ee?text=RKM" alt="Ravindra Kumar Mandal" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/111622/22d3ee?text=RKM'">
+                            
+                            <!-- Upload Overlay Button -->
+                            <label for="photo-upload-input" class="absolute inset-0 bg-obsidian/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center cursor-pointer text-white">
+                                <i class="fa-solid fa-camera text-2xl text-cyan-400 mb-2"></i>
+                                <span class="text-xs font-semibold tracking-wide">Upload Your Photo</span>
+                                <span class="text-[10px] text-slate-300 mt-0.5">Saved in browser</span>
+                            </label>
+                            <input type="file" id="photo-upload-input" accept="image/*" class="hidden">
+                        </div>
+
+                        <!-- Floating Badge 1 -->
+                        <div class="absolute -bottom-2 -left-4 sm:-left-6 glass px-3.5 py-2 rounded-2xl border border-cyan-500/30 shadow-xl flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                                <i class="fa-solid fa-brain text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-white" id="stat-projects-count">8+ Projects</div>
+                                <div class="text-[10px] text-slate-400">ML • NLP • BI</div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Badge 2 -->
+                        <div class="absolute top-4 -right-4 sm:-right-6 glass px-3.5 py-2 rounded-2xl border border-emerald-500/30 shadow-xl flex items-center gap-2">
+                            <i class="fa-solid fa-code text-emerald-400 text-sm"></i>
+                            <span class="text-xs font-mono text-slate-200">Python & SQL</span>
+                        </div>
+                    </div>
+
+                    <button onclick="document.getElementById('photo-upload-input').click()" class="mt-8 text-xs font-medium text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 transition-colors">
+                        <i class="fa-solid fa-arrow-up-from-bracket"></i> Change Profile Photo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. INTERACTIVE SKILLS MATRIX -->
+    <section id="skills" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Technical Arsenal</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Skills & Expertise</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">Click any skill card below to automatically filter matching projects in the showcase.</p>
+            </div>
+
+            <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PROJECTS SHOWCASE (8+ + CRUD) -->
+    <section id="projects" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header & Controls -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-indigo-400">Portfolio Work</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Featured Projects</h2>
+                    <p class="text-slate-400 text-sm mt-2 max-w-xl">Add, edit, or delete projects directly. All changes persist automatically via <code class="text-cyan-400 font-mono text-xs">localStorage</code>.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="openProjectModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-lg shadow-cyan-500/20 flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-plus"></i> Add New Project
+                    </button>
+                    <button onclick="exportDataJSON()" class="px-3.5 py-2.5 rounded-xl text-xs font-medium glass hover:border-emerald-400/50 text-emerald-300 flex items-center gap-2 transition-all" title="Export portfolio data as JSON">
+                        <i class="fa-solid fa-file-export"></i> Export JSON
+                    </button>
+                    <button onclick="resetToDefaults()" class="px-3.5 py-2.5 rounded-xl text-xs font-medium glass hover:border-rose-400/50 text-slate-300 hover:text-rose-300 flex items-center gap-2 transition-all" title="Reset projects to defaults">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div id="filter-buttons" class="flex flex-wrap gap-2">
+                    <button data-filter="All" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-obsidian shadow-md shadow-cyan-500/20 transition-all">All</button>
+                    <button data-filter="Machine Learning" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium glass text-slate-300 hover:text-white transition-all">Machine Learning</button>
+                    <button data-filter="NLP" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium glass text-slate-300 hover:text-white transition-all">NLP</button>
+                    <button data-filter="Power BI / Excel" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium glass text-slate-300 hover:text-white transition-all">Power BI / Excel</button>
+                    <button data-filter="SQL & Analytics" class="filter-btn px-4 py-2 rounded-xl text-xs font-medium glass text-slate-300 hover:text-white transition-all">SQL & Analytics</button>
+                </div>
+
+                <div class="relative w-full sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                    <input id="project-search" type="text" placeholder="Search projects or stack..." class="w-full pl-9 pr-4 py-2 rounded-xl glass text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400/60">
+                </div>
+            </div>
+
+            <!-- Active Skill Filter Indicator -->
+            <div id="active-filter-banner" class="hidden mb-6 flex items-center justify-between px-4 py-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-300">
+                <span>Showing projects matching: <strong id="active-filter-label" class="text-white"></strong></span>
+                <button onclick="clearFilters()" class="hover:underline font-semibold">Clear filter</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. EXPERIENCE & LEARNING JOURNEY -->
+    <section id="experience" class="py-20 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">Career & Growth</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Experience & Journey</h2>
+                </div>
+                <button onclick="openTimelineModal()" class="px-4 py-2 rounded-xl text-xs font-medium glass hover:border-emerald-400/50 text-emerald-300 flex items-center gap-2 self-start sm:self-auto">
+                    <i class="fa-solid fa-plus"></i> Add Milestone
+                </button>
+            </div>
+
+            <div class="relative border-l border-slate-700/80 ml-3 sm:ml-6 space-y-8" id="timeline-container">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT SECTION & FOOTER -->
+    <section id="contact" class="py-20 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Info Column -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">Get in Touch</span>
+                        <h2 class="font-display text-3xl font-bold text-white">Let's Build Something Intelligent</h2>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Interested in collaborating on AI/ML projects, data analytics dashboards, or hiring for a Data Scientist / Analyst role? Drop a message!
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <a id="contact-github-link" href="https://github.com/ravindrakrmandal" target="_blank" class="flex items-center gap-3.5 text-sm text-slate-300 hover:text-cyan-400 transition-colors">
+                                <div class="w-10 h-10 rounded-xl bg-slate-800/80 flex items-center justify-center text-white">
+                                    <i class="fa-brands fa-github text-lg"></i>
+                                </div>
+                                <span id="contact-github-text">github.com/ravindrakrmandal</span>
+                            </a>
+                            <a id="contact-linkedin-link" href="https://www.linkedin.com/" target="_blank" class="flex items-center gap-3.5 text-sm text-slate-300 hover:text-sky-400 transition-colors">
+                                <div class="w-10 h-10 rounded-xl bg-slate-800/80 flex items-center justify-center text-sky-400">
+                                    <i class="fa-brands fa-linkedin-in text-lg"></i>
+                                </div>
+                                <span>LinkedIn Profile</span>
+                            </a>
+                            <a id="contact-email-link" href="mailto:ravindra.mandal@example.com" class="flex items-center gap-3.5 text-sm text-slate-300 hover:text-emerald-400 transition-colors">
+                                <div class="w-10 h-10 rounded-xl bg-slate-800/80 flex items-center justify-center text-emerald-400">
+                                    <i class="fa-solid fa-envelope text-base"></i>
+                                </div>
+                                <span id="contact-email-text">ravindra.mandal@example.com</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Form Column -->
+                    <form id="contact-form" class="lg:col-span-7 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1.5">Your Name</label>
+                                <input type="text" id="cf-name" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl bg-obsidian/70 border border-white/10 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-400 mb-1.5">Email Address</label>
+                                <input type="email" id="cf-email" required placeholder="john@company.com" class="w-full px-4 py-2.5 rounded-xl bg-obsidian/70 border border-white/10 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Subject</label>
+                            <input type="text" id="cf-subject" required placeholder="Project Collaboration / Opportunity" class="w-full px-4 py-2.5 rounded-xl bg-obsidian/70 border border-white/10 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-400 mb-1.5">Message</label>
+                            <textarea id="cf-message" rows="4" required placeholder="Tell me about your project or role..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian/70 border border-white/10 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/5 py-8 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© <span id="footer-year"></span> <span id="footer-name" class="text-slate-300 font-medium">Ravindra Kumar Mandal</span>. Built with AI/ML Passion.</p>
+            <p class="font-mono">Python • SQL • Excel • Power BI • ML • NLP</p>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Project Add/Edit Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass w-full max-w-2xl rounded-2xl border border-white/15 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <h3 id="project-modal-title" class="font-display text-lg font-bold text-white">Add New Project</h3>
+                <button onclick="closeModal('project-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="project-form" class="p-6 space-y-4 overflow-y-auto">
+                <input type="hidden" id="pm-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Project Title *</label>
+                        <input type="text" id="pm-title" required class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Category *</label>
+                        <select id="pm-category" required class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                            <option value="Machine Learning">Machine Learning</option>
+                            <option value="NLP">NLP</option>
+                            <option value="Power BI / Excel">Power BI / Excel</option>
+                            <option value="SQL & Analytics">SQL & Analytics</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Key Metric / Result</label>
+                        <input type="text" id="pm-metric" placeholder="e.g., 94.2% Accuracy" class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Short Description *</label>
+                    <textarea id="pm-desc" rows="2" required class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Tech Stack Tags (comma-separated) *</label>
+                    <input type="text" id="pm-tags" required placeholder="Python, Scikit-learn, TF-IDF, SQL" class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">GitHub Repo URL *</label>
+                        <input type="url" id="pm-github" required value="https://github.com/ravindrakrmandal" class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-300 mb-1">Live Demo URL (optional)</label>
+                        <input type="url" id="pm-demo" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Problem Statement (for Details View)</label>
+                    <textarea id="pm-problem" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Methodology & Approach</label>
+                    <textarea id="pm-method" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-3 border-t border-white/10">
+                    <button type="button" onclick="closeModal('project-modal')" class="px-4 py-2 rounded-xl text-xs font-medium glass text-slate-300 hover:text-white">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Project Details View Modal -->
+    <div id="details-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass w-full max-w-2xl rounded-2xl border border-cyan-500/30 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="flex items-start justify-between px-6 py-5 border-b border-white/10 bg-surface/80">
+                <div>
+                    <span id="dm-category" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"></span>
+                    <h3 id="dm-title" class="font-display text-xl sm:text-2xl font-bold text-white mt-2"></h3>
+                </div>
+                <button onclick="closeModal('details-modal')" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-6 space-y-5 overflow-y-auto text-sm">
+                <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center gap-3">
+                    <i class="fa-solid fa-chart-line text-emerald-400 text-lg"></i>
+                    <div>
+                        <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-mono">Key Result / Impact</div>
+                        <div id="dm-metric" class="text-white font-semibold"></div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-cyan-400 mb-1.5">Overview</h4>
+                    <p id="dm-desc" class="text-slate-300 leading-relaxed"></p>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-indigo-400 mb-1.5">Problem Statement</h4>
+                    <p id="dm-problem" class="text-slate-300 leading-relaxed"></p>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-400 mb-1.5">Methodology</h4>
+                    <p id="dm-method" class="text-slate-300 leading-relaxed"></p>
+                </div>
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Tools & Technologies</h4>
+                    <div id="dm-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-white/10 bg-surface/60 flex flex-wrap items-center justify-end gap-3">
+                <a id="dm-demo-btn" href="#" target="_blank" class="hidden px-4 py-2 rounded-xl text-xs font-semibold glass hover:border-emerald-400/50 text-emerald-300 flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                </a>
+                <a id="dm-github-btn" href="#" target="_blank" class="px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white flex items-center gap-2 shadow-lg">
+                    <i class="fa-brands fa-github"></i> View on GitHub
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Settings Modal -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass w-full max-w-lg rounded-2xl border border-white/15 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <h3 class="font-display text-lg font-bold text-white"><i class="fa-solid fa-user-gear text-cyan-400 mr-2"></i>Edit Profile Settings</h3>
+                <button onclick="closeModal('profile-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="profile-form" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+                    <input type="text" id="pf-name" required class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Bio / Tagline</label>
+                    <textarea id="pf-bio" rows="3" required class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">GitHub URL</label>
+                    <input type="url" id="pf-github" required class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">LinkedIn URL</label>
+                    <input type="url" id="pf-linkedin" required class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
+                    <input type="email" id="pf-email" required class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-3 pt-3 border-t border-white/10">
+                    <button type="button" onclick="closeModal('profile-modal')" class="px-4 py-2 rounded-xl text-xs font-medium glass text-slate-300 hover:text-white">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Timeline Milestone Modal -->
+    <div id="timeline-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass w-full max-w-md rounded-2xl border border-white/15 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <h3 class="font-display text-lg font-bold text-white">Add Journey Milestone</h3>
+                <button onclick="closeModal('timeline-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form id="timeline-form" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Year / Period</label>
+                    <input type="text" id="tm-year" required placeholder="e.g., 2025 - Present" class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Role / Milestone Title</label>
+                    <input type="text" id="tm-title" required placeholder="e.g., Data Science Intern" class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Organization / Platform</label>
+                    <input type="text" id="tm-org" required placeholder="e.g., Tech Corp / Coursera" class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Description</label>
+                    <textarea id="tm-desc" rows="2" required class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeModal('timeline-modal')" class="px-4 py-2 rounded-xl text-xs font-medium glass text-slate-300">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-obsidian">Add Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Resume Manager / Update Resume Modal -->
+    <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="glass w-full max-w-xl rounded-2xl border border-cyan-500/30 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-surface/80">
+                <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-file-arrow-up text-cyan-400"></i> Resume Manager
+                </h3>
+                <button onclick="closeModal('resume-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="p-6 space-y-5 overflow-y-auto">
+                <!-- Current Resume Status Card -->
+                <div class="p-4 rounded-xl bg-obsidian/70 border border-white/10 space-y-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fa-solid fa-file-pdf text-lg"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div id="rm-status-name" class="text-sm font-semibold text-white truncate">Default Generated CV Summary</div>
+                                <div id="rm-status-meta" class="text-[11px] font-mono text-slate-400">Auto-generated from portfolio data</div>
+                            </div>
+                        </div>
+                        <span id="rm-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase bg-slate-800 text-slate-300 border border-white/10 shrink-0">Default</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="previewResume()" class="px-3 py-1.5 rounded-lg text-xs font-medium glass hover:border-cyan-400/50 text-cyan-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-eye"></i> Preview
+                        </button>
+                        <button type="button" onclick="downloadResume()" class="px-3 py-1.5 rounded-lg text-xs font-medium glass hover:border-emerald-400/50 text-emerald-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                        <button type="button" id="rm-remove-btn" onclick="removeResume()" class="hidden px-3 py-1.5 rounded-lg text-xs font-medium glass hover:border-rose-400/50 text-rose-300 flex items-center gap-1.5 ml-auto">
+                            <i class="fa-solid fa-trash"></i> Remove Custom Resume
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Upload Local File Form -->
+                <div class="space-y-2.5">
+                    <label class="block text-xs font-semibold uppercase tracking-wider font-mono text-cyan-400">Option A: Upload Local Resume File</label>
+                    <label for="rm-file-input" class="flex flex-col items-center justify-center w-full p-5 rounded-xl border-2 border-dashed border-white/15 hover:border-cyan-400/60 bg-obsidian/40 cursor-pointer transition-colors">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl text-cyan-400 mb-2"></i>
+                        <span class="text-xs font-semibold text-white">Click to choose PDF, DOC, DOCX, or TXT</span>
+                        <span class="text-[10px] text-slate-400 mt-1">Stored locally in browser (Recommended under 3MB)</span>
+                        <input id="rm-file-input" type="file" accept=".pdf,.doc,.docx,.txt" class="hidden">
+                    </label>
+                </div>
+
+                <div class="flex items-center gap-3 text-[11px] font-mono text-slate-500">
+                    <div class="h-px bg-white/10 flex-1"></div>
+                    <span>OR</span>
+                    <div class="h-px bg-white/10 flex-1"></div>
+                </div>
+
+                <!-- External URL Form -->
+                <form id="resume-url-form" class="space-y-3">
+                    <label class="block text-xs font-semibold uppercase tracking-wider font-mono text-indigo-400">Option B: Paste External Resume Link</label>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Resume URL (Google Drive, Dropbox, Website)</label>
+                        <input id="rm-url-input" type="url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Resume Label / Version Note</label>
+                        <input id="rm-label-input" type="text" placeholder="e.g., AI_ML_Resume_2026.pdf" class="w-full px-3.5 py-2 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    </div>
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button type="button" onclick="closeModal('resume-modal')" class="px-4 py-2 rounded-xl text-xs font-medium glass text-slate-300">Close</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg">Save Resume Link</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Embedded Resume Preview Modal -->
+    <div id="resume-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass w-full max-w-4xl h-[88vh] rounded-2xl border border-cyan-500/30 shadow-2xl overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-surface/80">
+                <div class="min-w-0">
+                    <h3 id="rpm-title" class="font-display text-base font-bold text-white truncate">Resume Preview</h3>
+                    <p id="rpm-subtitle" class="text-[11px] font-mono text-slate-400"></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="downloadResume()" class="px-3 py-1.5 rounded-lg text-xs font-medium glass hover:border-emerald-400/50 text-emerald-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Download
+                    </button>
+                    <button onclick="closeModal('resume-preview-modal')" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+            </div>
+            <div id="rpm-body" class="flex-1 bg-obsidian/90 overflow-auto p-4 flex items-center justify-center">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // ---------- DEFAULT DATA ----------
+        const DEFAULT_PROFILE = {
+            name: "Ravindra Kumar Mandal",
+            bio: "Passionate AI/ML Engineer & Data Scientist turning raw data into actionable intelligence using Python, SQL, Power BI, Machine Learning, and NLP. Building scalable analytical pipelines and predictive models.",
+            github: "https://github.com/ravindrakrmandal",
+            linkedin: "https://www.linkedin.com/",
+            email: "ravindra.mandal@example.com",
+            avatar: "https://placehold.co/400x400/111622/22d3ee?text=RKM"
+        };
+
+        const SKILLS_DATA = [
+            {
+                name: "Python",
+                filterKey: "Python",
+                level: 90,
+                badge: "Advanced",
+                icon: "fa-brands fa-python",
+                color: "from-cyan-400 to-blue-500",
+                textColor: "text-cyan-400",
+                tools: "Pandas, NumPy, Scikit-learn, NLTK, Regex"
+            },
+            {
+                name: "SQL",
+                filterKey: "SQL",
+                level: 86,
+                badge: "Proficient",
+                icon: "fa-solid fa-database",
+                color: "from-indigo-400 to-purple-500",
+                textColor: "text-indigo-400",
+                tools: "MySQL, Window Functions, CTEs, Query Optimization"
+            },
+            {
+                name: "Excel",
+                filterKey: "Excel",
+                level: 88,
+                badge: "Advanced",
+                icon: "fa-solid fa-file-excel",
+                color: "from-emerald-400 to-teal-500",
+                textColor: "text-emerald-400",
+                tools: "Pivot Tables, XLOOKUP, Power Query, Dashboards"
+            },
+            {
+                name: "Power BI",
+                filterKey: "Power BI",
+                level: 85,
+                badge: "Proficient",
+                icon: "fa-solid fa-chart-column",
+                color: "from-amber-400 to-orange-500",
+                textColor: "text-amber-400",
+                tools: "DAX, Data Modeling, Interactive KPI Visuals"
+            },
+            {
+                name: "Machine Learning",
+                filterKey: "Machine Learning",
+                level: 82,
+                badge: "Core Focus",
+                icon: "fa-solid fa-robot",
+                color: "from-pink-400 to-rose-500",
+                textColor: "text-pink-400",
+                tools: "Regression, Classification, Clustering, Feature Eng."
+            },
+            {
+                name: "NLP",
+                filterKey: "NLP",
+                level: 80,
+                badge: "Core Focus",
+                icon: "fa-solid fa-language",
+                color: "from-sky-400 to-cyan-500",
+                textColor: "text-sky-400",
+                tools: "Text Preprocessing, TF-IDF, Sentiment, Tokenization"
+            }
+        ];
+
+        const DEFAULT_PROJECTS = [
+            {
+                id: "p1",
+                title: "Sentiment Analysis & Review Classifier",
+                category: "NLP",
+                desc: "End-to-end NLP pipeline classifying customer product reviews into positive, negative, and neutral sentiments using TF-IDF and supervised ML.",
+                tags: ["NLP", "Python", "TF-IDF", "Scikit-learn"],
+                github: "https://github.com/ravindrakrmandal",
+                demo: "",
+                metric: "92.4% F1-Score on 50k+ Reviews",
+                problem: "E-commerce businesses struggle to manually analyze thousands of daily customer reviews to gauge product satisfaction and identify defects early.",
+                method: "Cleaned raw text (stopword removal, lemmatization, regex), extracted n-gram features via TF-IDF Vectorizer, and trained Logistic Regression & SVM models with hyperparameter tuning."
+            },
+            {
+                id: "p2",
+                title: "Customer Churn Prediction Engine",
+                category: "Machine Learning",
+                desc: "Predictive ML system identifying high-risk telecom customers likely to churn, enabling proactive retention campaigns.",
+                tags: ["Machine Learning", "Python", "Logistic Regression", "Random Forest"],
+                github: "https://github.com/ravindrakrmandal",
+                demo: "",
+                metric: "0.89 ROC-AUC | 18% Retention Lift",
+                problem: "Acquiring a new customer costs 5x more than retaining an existing one. The business lacked early warning signals for customer attrition.",
+                method: "Performed EDA, handled class imbalance using SMOTE, engineered tenure/charge ratios, and benchmarked Logistic Regression against Random Forest with 5-fold cross-validation."
+            },
+            {
+                id: "p3",
+                title: "Enterprise Sales & KPI Analytics Dashboard",
+                category: "Power BI / Excel",
+                desc: "Interactive multi-page Power BI dashboard tracking revenue, profit margins, regional performance, and YoY growth KPIs.",
+                tags: ["Power BI", "DAX", "SQL", "Data Modeling"],
+                github: "https://github.com/ravindrakrmandal",
+                demo: "",
+                metric: "Automated 12+ Weekly Executive Reports",
+                problem: "Leadership relied on fragmented static spreadsheets across regions, causing delayed insights and inconsistent KPI definitions.",
+                method: "Designed a star-schema data model fed by SQL views, authored complex DAX measures for YTD/YoY growth and rolling averages, and added drill-through filters."
+            },
+            {
+                id: "p4",
+                title: "E-Commerce SQL Data Warehouse & Analysis",
+                category: "SQL & Analytics",
+                desc: "Relational database analysis uncovering cohort retention, customer lifetime value (CLV), and top-performing product categories.",
+                tags: ["SQL", "MySQL", "CTEs", "Window Functions"],
+                github: "https://github.com/ravindrakrmandal",
+                demo: "",
+                metric: "40% Faster Analytical Queries",
+                problem: "Unoptimized ad-hoc queries on transactional e-commerce tables were slow and couldn't answer multi-step retention questions.",
+                method: "Built reusable CTE pipelines, applied RANK(), LAG(), and SUM() OVER() window functions for cohort analysis, and added composite indexes for performance."
+            },
+            {
+                id: "p5",
+                title: "Socio-Economic District Indicator Tracker",
+                category: "Power BI / Excel",
+                desc: "Dynamic Excel dashboard analyzing literacy, income, and infrastructure indicators across districts with automated Power Query ingestion.",
+                tags: ["Excel", "Power Query", "Pivot Tables", "Statistical Analysis"],
+                github: "https://github.com/ravindrakrmandal",
+                demo: "",
+                metric: "Zero-Touch Monthly Data Refresh",
+                problem: "Raw government CSV datasets required hours of manual cleaning and formatting before analysts could compare district performance.",
+                method: "Automated ETL transformations using Power Query, connected Pivot Tables with slicers and XLOOKUP mappings, and built conditional KPI heatmaps."
+            },
+            {
+                id: "p6",
+                title: "Spam & Phishing Detection System",
+                category: "NLP",
+                desc: "Lightweight real-time SMS and email classifier that flags spam and phishing attempts with high precision.",
+                tags: ["NLP", "Naive Bayes", "Python", "Text Preprocessing"],
+                github: "https://github.com/ravindrakrmandal",
+                demo: "",
+                metric: "97.6% Precision | Minimal False Positives",
+                problem: "Users are increasingly targeted by phishing messages that bypass simple keyword-based filters.",
+                method: "Tokenized text with NLTK, applied CountVectorizer & TF-IDF weighting, and trained a Multinomial Naive Bayes classifier optimized for precision."
+            },
+            {
+                id: "p7",
+                title: "House Price Prediction & Feature Pipeline",
+                category: "Machine Learning",
+                desc: "End-to-end regression pipeline predicting residential property prices using location, size, and amenity features.",
+                tags: ["Machine Learning", "Python", "Linear Regression", "Feature Engineering"],
+                github: "https://github.com/ravindrakrmandal",
+                demo: "",
+                metric: "R² Score: 0.87 on Test Data",
+                problem: "Buyers and real estate agents needed an objective baseline estimate of property values based on historical sales data.",
+                method: "Imputed missing values, removed outliers via IQR, one-hot encoded categorical neighborhoods, scaled features, and trained regularized Multiple Linear Regression."
+            },
+            {
+                id: "p8",
+                title: "Automated Resume Parser & Skill Matcher",
+                category: "NLP",
+                desc: "NLP tool that extracts candidate skills, education, and experience from resumes and ranks compatibility against job descriptions.",
+                tags: ["NLP", "Python", "Regex", "Keyword Extraction"],
+                github: "https://github.com/ravindrakrmandal",
+                demo: "",
+                metric: "Cuts Initial Screening Time by 70%",
+                problem: "Recruiters spend significant time manually scanning hundreds of resumes for required technical keywords.",
+                method: "Built regex extraction rules for contact/education info and calculated cosine similarity between resume tokens and target job descriptions."
+            }
+        ];
+
+        const DEFAULT_TIMELINE = [
+            {
+                year: "2025 – Present",
+                title: "AI/ML & Data Science Portfolio Builder",
+                org: "Independent / GitHub Open Source",
+                desc: "Developing end-to-end Machine Learning, NLP, SQL, and Power BI projects solving real-world business analytics problems."
+            },
+            {
+                year: "2024 – 2025",
+                title: "Data Analytics & BI Specialization",
+                org: "Self-Directed & Industry Certifications",
+                desc: "Mastered SQL (Window Functions, CTEs), Power BI (DAX & Data Modeling), and advanced Excel (Power Query, Pivot Dashboards)."
+            },
+            {
+                year: "2023 – 2024",
+                title: "Python & Machine Learning Foundations",
+                org: "Applied Computing & ML Labs",
+                desc: "Built core expertise in Python, Pandas, NumPy, Scikit-learn, Regression, Classification, and NLP text processing."
+            }
+        ];
+
+        // ---------- STATE MANAGEMENT (localStorage) ----------
+        const STORAGE_KEYS = {
+            profile: 'rkm_portfolio_profile_v1',
+            projects: 'rkm_portfolio_projects_v1',
+            timeline: 'rkm_portfolio_timeline_v1',
+            resume: 'rkm_portfolio_resume_v1'
+        };
+
+        let profile = JSON.parse(localStorage.getItem(STORAGE_KEYS.profile)) || { ...DEFAULT_PROFILE };
+        let projects = JSON.parse(localStorage.getItem(STORAGE_KEYS.projects)) || JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+        let timeline = JSON.parse(localStorage.getItem(STORAGE_KEYS.timeline)) || JSON.parse(JSON.stringify(DEFAULT_TIMELINE));
+        let resumeData = JSON.parse(localStorage.getItem(STORAGE_KEYS.resume)) || null;
+        let activeCategory = "All";
+        let activeSkillFilter = "";
+        let searchQuery = "";
+
+        // ---------- INITIALIZATION ----------
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+            renderProfile();
+            renderResumeStatus();
+            renderSkills();
+            renderProjects();
+            renderTimeline();
+            initTypingEffect();
+            initNeuralCanvas();
+            initScrollSpy();
+            initEventListeners();
+        });
+
+        // ---------- RENDER FUNCTIONS ----------
+        function renderProfile() {
+            document.getElementById('hero-name').textContent = profile.name;
+            document.getElementById('footer-name').textContent = profile.name;
+            document.getElementById('hero-bio').textContent = profile.bio;
+            document.getElementById('hero-github').href = profile.github;
+            document.getElementById('hero-linkedin').href = profile.linkedin;
+            document.getElementById('hero-email-link').href = `mailto:${profile.email}`;
+            document.getElementById('contact-github-link').href = profile.github;
+            document.getElementById('contact-github-text').textContent = profile.github.replace('https://', '');
+            document.getElementById('contact-linkedin-link').href = profile.linkedin;
+            document.getElementById('contact-email-link').href = `mailto:${profile.email}`;
+            document.getElementById('contact-email-text').textContent = profile.email;
+            document.getElementById('profile-avatar').src = profile.avatar || DEFAULT_PROFILE.avatar;
+            document.getElementById('stat-projects-count').textContent = `${projects.length}+ Projects`;
+        }
+
+        function renderSkills() {
+            const grid = document.getElementById('skills-grid');
+            grid.innerHTML = SKILLS_DATA.map(skill => `
+                <div onclick="filterBySkill('${skill.filterKey}')" class="glass glass-hover rounded-2xl p-5 cursor-pointer group">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-slate-800/90 flex items-center justify-center ${skill.textColor} border border-white/5 group-hover:scale-110 transition-transform">
+                                <i class="${skill.icon} text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-white text-base">${skill.name}</h3>
+                                <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400">${skill.badge}</span>
+                            </div>
+                        </div>
+                        <span class="font-mono text-sm font-semibold ${skill.textColor}">${skill.level}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-3">
+                        <div class="h-full rounded-full bg-gradient-to-r ${skill.color}" style="width: ${skill.level}%"></div>
+                    </div>
+                    <p class="text-xs text-slate-400 flex items-center justify-between">
+                        <span>${skill.tools}</span>
+                        <i class="fa-solid fa-filter text-[10px] opacity-0 group-hover:opacity-100 text-cyan-400 transition-opacity ml-2"></i>
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function renderProjects() {
+            const grid = document.getElementById('projects-grid');
+            const banner = document.getElementById('active-filter-banner');
+            const filterLabel = document.getElementById('active-filter-label');
+
+            const filtered = projects.filter(p => {
+                const matchCat = activeCategory === "All" || p.category === activeCategory;
+                const matchSkill = !activeSkillFilter ||
+                    p.category.toLowerCase().includes(activeSkillFilter.toLowerCase()) ||
+                    p.tags.some(t => t.toLowerCase().includes(activeSkillFilter.toLowerCase())) ||
+                    p.title.toLowerCase().includes(activeSkillFilter.toLowerCase());
+                const matchSearch = !searchQuery ||
+                    p.title.toLowerCase().includes(searchQuery) ||
+                    p.desc.toLowerCase().includes(searchQuery) ||
+                    p.tags.some(t => t.toLowerCase().includes(searchQuery));
+                return matchCat && matchSkill && matchSearch;
+            });
+
+            if (activeSkillFilter) {
+                banner.classList.remove('hidden');
+                filterLabel.textContent = activeSkillFilter;
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            document.getElementById('stat-projects-count').textContent = `${projects.length}+ Projects`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass rounded-2xl p-12 text-center">
+                        <i class="fa-solid fa-folder-open text-3xl text-slate-600 mb-3"></i>
+                        <p class="text-slate-300 font-medium">No matching projects found.</p>
+                        <button onclick="clearFilters()" class="mt-3 text-xs text-cyan-400 hover:underline">Reset filters</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+                                ${escapeHTML(p.category)}
+                            </span>
+                            <div class="flex items-center gap-1.5 opacity-80 group-hover:opacity-100">
+                                <button onclick="openProjectModal('${p.id}')" class="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-cyan-500/20 text-slate-400 hover:text-cyan-400 flex items-center justify-center transition-colors" title="Edit Project">
+                                    <i class="fa-solid fa-pen text-[11px]"></i>
+                                </button>
+                                <button onclick="deleteProject('${p.id}')" class="w-7 h-7 rounded-lg bg-slate-800/80 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 flex items-center justify-center transition-colors" title="Delete Project">
+                                    <i class="fa-solid fa-trash text-[11px]"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display font-bold text-lg text-white group-hover:text-cyan-300 transition-colors mb-2 leading-snug">
+                            ${escapeHTML(p.title)}
+                        </h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4 line-clamp-3">
+                            ${escapeHTML(p.desc)}
+                        </p>
+
+                        ${p.metric ? `
+                        <div class="mb-4 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono text-emerald-300 flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-emerald-400"></i> ${escapeHTML(p.metric)}
+                        </div>` : ''}
+
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${p.tags.map(tag => `<span class="px-2 py-0.5 rounded-md bg-slate-800/90 border border-white/5 text-[10px] font-mono text-slate-300">${escapeHTML(tag)}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-3 border-t border-white/5">
+                        <button onclick="viewProjectDetails('${p.id}')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5">
+                            View Details <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                        <div class="flex items-center gap-2.5">
+                            ${p.demo ? `<a href="${escapeHTML(p.demo)}" target="_blank" class="text-slate-400 hover:text-emerald-400 transition-colors" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>` : ''}
+                            <a href="${escapeHTML(p.github)}" target="_blank" class="text-slate-300 hover:text-white transition-colors" title="GitHub Repository">
+                                <i class="fa-brands fa-github text-base"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = timeline.map((item, idx) => `
+                <div class="relative pl-6 sm:pl-8 group">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-obsidian border-2 border-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.6)]"></span>
+                    <div class="glass rounded-2xl p-5 border border-white/5 hover:border-cyan-400/30 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <span class="font-mono text-xs text-cyan-400">${escapeHTML(item.year)}</span>
+                            <button onclick="deleteTimeline(${idx})" class="text-slate-600 hover:text-rose-400 opacity-0 group-hover:opacity-100 transition-opacity text-xs" title="Remove">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-display font-bold text-white text-lg">${escapeHTML(item.title)}</h3>
+                        <div class="text-xs font-medium text-indigo-300 mb-2">${escapeHTML(item.org)}</div>
+                        <p class="text-sm text-slate-400 leading-relaxed">${escapeHTML(item.desc)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ---------- INTERACTIONS & CRUD ----------
+        function initEventListeners() {
+            // Mobile Menu
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+
+            // Photo Upload (FileReader + localStorage)
+            document.getElementById('photo-upload-input').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                if (file.size > 2 * 1024 * 1024) {
+                    showToast('Please choose an image smaller than 2MB.', 'error');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => {
+                    profile.avatar = reader.result;
+                    localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
+                    document.getElementById('profile-avatar').src = reader.result;
+                    showToast('Profile photo updated & saved locally!', 'success');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Filter Buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.dataset.filter;
+                    activeSkillFilter = "";
+                    updateFilterButtons();
+                    renderProjects();
+                });
+            });
+
+            // Search Input
+            document.getElementById('project-search').addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                renderProjects();
+            });
+
+            // Project Form Submit
+            document.getElementById('project-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const id = document.getElementById('pm-id').value;
+                const newProj = {
+                    id: id || 'p_' + Date.now(),
+                    title: document.getElementById('pm-title').value.trim(),
+                    category: document.getElementById('pm-category').value,
+                    metric: document.getElementById('pm-metric').value.trim(),
+                    desc: document.getElementById('pm-desc').value.trim(),
+                    tags: document.getElementById('pm-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+                    github: document.getElementById('pm-github').value.trim(),
+                    demo: document.getElementById('pm-demo').value.trim(),
+                    problem: document.getElementById('pm-problem').value.trim() || "Defined to address core business/analytical challenges.",
+                    method: document.getElementById('pm-method').value.trim() || "End-to-end data cleaning, modeling, and evaluation."
+                };
+
+                if (id) {
+                    const idx = projects.findIndex(p => p.id === id);
+                    if (idx !== -1) projects[idx] = newProj;
+                    showToast('Project updated successfully!', 'success');
+                } else {
+                    projects.unshift(newProj);
+                    showToast('New project added to portfolio!', 'success');
+                }
+
+                localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
+                renderProjects();
+                closeModal('project-modal');
+            });
+
+            // Profile Form Submit
+            document.getElementById('profile-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                profile.name = document.getElementById('pf-name').value.trim();
+                profile.bio = document.getElementById('pf-bio').value.trim();
+                profile.github = document.getElementById('pf-github').value.trim();
+                profile.linkedin = document.getElementById('pf-linkedin').value.trim();
+                profile.email = document.getElementById('pf-email').value.trim();
+                localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profile));
+                renderProfile();
+                closeModal('profile-modal');
+                showToast('Profile settings saved!', 'success');
+            });
+
+            // Timeline Form Submit
+            document.getElementById('timeline-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                timeline.unshift({
+                    year: document.getElementById('tm-year').value.trim(),
+                    title: document.getElementById('tm-title').value.trim(),
+                    org: document.getElementById('tm-org').value.trim(),
+                    desc: document.getElementById('tm-desc').value.trim()
+                });
+                localStorage.setItem(STORAGE_KEYS.timeline, JSON.stringify(timeline));
+                renderTimeline();
+                closeModal('timeline-modal');
+                e.target.reset();
+                showToast('Milestone added to your journey!', 'success');
+            });
+
+            // Contact Form
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast(`Thank you, ${document.getElementById('cf-name').value.trim()}! Message sent successfully.`, 'success');
+                e.target.reset();
+            });
+
+            // Resume File Upload
+            document.getElementById('rm-file-input').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                if (file.size > 3.5 * 1024 * 1024) {
+                    showToast('File is too large for browser storage (>3.5MB). Please use an external link instead.', 'error');
+                    e.target.value = '';
+                    return;
+                }
+                const labelNote = document.getElementById('rm-label-input').value.trim() || file.name;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    resumeData = {
+                        type: 'file',
+                        name: labelNote,
+                        originalName: file.name,
+                        mimeType: file.type || 'application/octet-stream',
+                        size: formatFileSize(file.size),
+                        dataUrl: reader.result,
+                        updatedAt: new Date().toLocaleString()
+                    };
+                    try {
+                        localStorage.setItem(STORAGE_KEYS.resume, JSON.stringify(resumeData));
+                        renderResumeStatus();
+                        showToast(`Resume "${labelNote}" uploaded & saved!`, 'success');
+                    } catch (err) {
+                        showToast('Storage quota exceeded. Please use an external URL for this file.', 'error');
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Resume External URL Form Submit
+            document.getElementById('resume-url-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const url = document.getElementById('rm-url-input').value.trim();
+                const label = document.getElementById('rm-label-input').value.trim() || 'External Resume';
+                if (!url) {
+                    showToast('Please enter a valid resume URL.', 'error');
+                    return;
+                }
+                resumeData = {
+                    type: 'url',
+                    name: label,
+                    url: url,
+                    updatedAt: new Date().toLocaleString()
+                };
+                localStorage.setItem(STORAGE_KEYS.resume, JSON.stringify(resumeData));
+                renderResumeStatus();
+                closeModal('resume-modal');
+                showToast('External resume link saved!', 'success');
+            });
+        }
+
+        function filterBySkill(skillKey) {
+            activeSkillFilter = skillKey;
+            activeCategory = "All";
+            updateFilterButtons();
+            renderProjects();
+            document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateFilterButtons() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === activeCategory) {
+                    btn.className = "filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-obsidian shadow-md shadow-cyan-500/20 transition-all";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-xl text-xs font-medium glass text-slate-300 hover:text-white transition-all";
+                }
+            });
+        }
+
+        function clearFilters() {
+            activeCategory = "All";
+            activeSkillFilter = "";
+            searchQuery = "";
+            document.getElementById('project-search').value = "";
+            updateFilterButtons();
+            renderProjects();
+        }
+
+        function openProjectModal(id = null) {
+            const modal = document.getElementById('project-modal');
+            const titleEl = document.getElementById('project-modal-title');
+            if (id) {
+                const p = projects.find(x => x.id === id);
+                if (!p) return;
+                titleEl.textContent = "Edit Project";
+                document.getElementById('pm-id').value = p.id;
+                document.getElementById('pm-title').value = p.title;
+                document.getElementById('pm-category').value = p.category;
+                document.getElementById('pm-metric').value = p.metric || '';
+                document.getElementById('pm-desc').value = p.desc;
+                document.getElementById('pm-tags').value = p.tags.join(', ');
+                document.getElementById('pm-github').value = p.github;
+                document.getElementById('pm-demo').value = p.demo || '';
+                document.getElementById('pm-problem').value = p.problem || '';
+                document.getElementById('pm-method').value = p.method || '';
+            } else {
+                titleEl.textContent = "Add New Project";
+                document.getElementById('project-form').reset();
+                document.getElementById('pm-id').value = '';
+                document.getElementById('pm-github').value = profile.github;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function viewProjectDetails(id) {
+            const p = projects.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('dm-category').textContent = p.category;
+            document.getElementById('dm-title').textContent = p.title;
+            document.getElementById('dm-metric').textContent = p.metric || 'Completed & Verified';
+            document.getElementById('dm-desc').textContent = p.desc;
+            document.getElementById('dm-problem').textContent = p.problem || 'Problem statement not provided.';
+            document.getElementById('dm-method').textContent = p.method || 'Methodology not provided.';
+            document.getElementById('dm-tags').innerHTML = p.tags.map(t => `<span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-white/10 text-xs font-mono text-cyan-300">${escapeHTML(t)}</span>`).join('');
+            document.getElementById('dm-github-btn').href = p.github;
+
+            const demoBtn = document.getElementById('dm-demo-btn');
+            if (p.demo) {
+                demoBtn.href = p.demo;
+                demoBtn.classList.remove('hidden');
+            } else {
+                demoBtn.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('details-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function deleteProject(id) {
+            projects = projects.filter(p => p.id !== id);
+            localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
+            renderProjects();
+            showToast('Project removed.', 'info');
+        }
+
+        function deleteTimeline(idx) {
+            timeline.splice(idx, 1);
+            localStorage.setItem(STORAGE_KEYS.timeline, JSON.stringify(timeline));
+            renderTimeline();
+            showToast('Milestone removed.', 'info');
+        }
+
+        function openProfileModal() {
+            document.getElementById('pf-name').value = profile.name;
+            document.getElementById('pf-bio').value = profile.bio;
+            document.getElementById('pf-github').value = profile.github;
+            document.getElementById('pf-linkedin').value = profile.linkedin;
+            document.getElementById('pf-email').value = profile.email;
+            const modal = document.getElementById('profile-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openTimelineModal() {
+            const modal = document.getElementById('timeline-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function resetToDefaults() {
+            projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+            localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
+            clearFilters();
+            showToast('Projects reset to default showcase!', 'info');
+        }
+
+        function exportDataJSON() {
+            const data = { profile, projects, timeline };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ravindra-portfolio-data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Portfolio exported as JSON!', 'success');
+        }
+
+        function downloadResume() {
+            if (resumeData && resumeData.type === 'file' && resumeData.dataUrl) {
+                const a = document.createElement('a');
+                a.href = resumeData.dataUrl;
+                a.download = resumeData.originalName || resumeData.name || 'resume';
+                a.click();
+                showToast(`Downloading ${a.download}...`, 'success');
+                return;
+            }
+            if (resumeData && resumeData.type === 'url' && resumeData.url) {
+                window.open(resumeData.url, '_blank', 'noopener,noreferrer');
+                showToast('Opening external resume link...', 'info');
+                return;
+            }
+            const summary = `${profile.name}\nAI/ML Engineer & Data Scientist\nGitHub: ${profile.github}\nLinkedIn: ${profile.linkedin}\nEmail: ${profile.email}\n\nSkills: Python, SQL, Excel, Power BI, Machine Learning, NLP\n\nProjects:\n` +
+                projects.map((p, i) => `${i + 1}. ${p.title} (${p.category}) - ${p.metric}\n   ${p.desc}\n   GitHub: ${p.github}`).join('\n\n');
+            const blob = new Blob([summary], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${profile.name.replace(/\s+/g, '_')}_CV_Summary.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Default CV summary downloaded!', 'success');
+        }
+
+        function openResumeModal() {
+            renderResumeStatus();
+            document.getElementById('rm-url-input').value = (resumeData && resumeData.type === 'url') ? resumeData.url : '';
+            document.getElementById('rm-label-input').value = resumeData ? resumeData.name : '';
+            const modal = document.getElementById('resume-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderResumeStatus() {
+            const heroText = document.getElementById('hero-resume-status-text');
+            const statusName = document.getElementById('rm-status-name');
+            const statusMeta = document.getElementById('rm-status-meta');
+            const statusBadge = document.getElementById('rm-status-badge');
+            const removeBtn = document.getElementById('rm-remove-btn');
+
+            if (!resumeData) {
+                heroText.textContent = 'Resume: Default CV Summary';
+                statusName.textContent = 'Default Generated CV Summary';
+                statusMeta.textContent = 'Auto-generated from your portfolio profile & projects';
+                statusBadge.textContent = 'Default';
+                statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono uppercase bg-slate-800 text-slate-300 border border-white/10 shrink-0';
+                removeBtn.classList.add('hidden');
+            } else if (resumeData.type === 'file') {
+                heroText.textContent = `Resume: ${resumeData.name}`;
+                statusName.textContent = resumeData.name;
+                statusMeta.textContent = `${resumeData.size} • Updated ${resumeData.updatedAt}`;
+                statusBadge.textContent = 'Uploaded File';
+                statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0';
+                removeBtn.classList.remove('hidden');
+            } else {
+                heroText.textContent = `Resume: ${resumeData.name}`;
+                statusName.textContent = resumeData.name;
+                statusMeta.textContent = `External Link • Updated ${resumeData.updatedAt}`;
+                statusBadge.textContent = 'External URL';
+                statusBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0';
+                removeBtn.classList.remove('hidden');
+            }
+        }
+
+        function previewResume() {
+            const body = document.getElementById('rpm-body');
+            const title = document.getElementById('rpm-title');
+            const subtitle = document.getElementById('rpm-subtitle');
+
+            if (resumeData && resumeData.type === 'url') {
+                window.open(resumeData.url, '_blank', 'noopener,noreferrer');
+                showToast('Opened external resume in a new tab.', 'info');
+                return;
+            }
+
+            if (resumeData && resumeData.type === 'file') {
+                title.textContent = resumeData.name;
+                subtitle.textContent = `${resumeData.size} • Updated ${resumeData.updatedAt}`;
+                if (resumeData.mimeType === 'application/pdf' || (resumeData.originalName || '').toLowerCase().endsWith('.pdf')) {
+                    body.innerHTML = `<iframe src="${resumeData.dataUrl}" class="w-full h-full rounded-xl bg-white" title="Resume PDF Preview"></iframe>`;
+                } else if (resumeData.mimeType.startsWith('text/') || (resumeData.originalName || '').toLowerCase().endsWith('.txt')) {
+                    const base64 = resumeData.dataUrl.split(',')[1] || '';
+                    const text = atob(base64);
+                    body.innerHTML = `<pre class="w-full h-full overflow-auto p-6 rounded-xl bg-surface text-slate-200 font-mono text-xs whitespace-pre-wrap leading-relaxed">${escapeHTML(text)}</pre>`;
+                } else {
+                    body.innerHTML = `<div class="text-center space-y-3 p-8">
+                        <i class="fa-solid fa-file-word text-4xl text-cyan-400"></i>
+                        <p class="text-slate-200 font-semibold">${escapeHTML(resumeData.name)}</p>
+                        <p class="text-xs text-slate-400">Inline preview is available for PDF & TXT files. Click Download to open this document.</p>
+                        <button onclick="downloadResume()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-obsidian">Download File</button>
+                    </div>`;
+                }
+            } else {
+                title.textContent = `${profile.name} — CV Summary`;
+                subtitle.textContent = 'Auto-generated from portfolio data';
+                const summary = `${profile.name}\nAI/ML Engineer & Data Scientist\nGitHub: ${profile.github}\nLinkedIn: ${profile.linkedin}\nEmail: ${profile.email}\n\nSkills: Python, SQL, Excel, Power BI, Machine Learning, NLP\n\nProjects:\n` +
+                    projects.map((p, i) => `${i + 1}. ${p.title} (${p.category}) - ${p.metric}\n   ${p.desc}\n   GitHub: ${p.github}`).join('\n\n');
+                body.innerHTML = `<pre class="w-full h-full overflow-auto p-6 rounded-xl bg-surface text-slate-200 font-mono text-xs whitespace-pre-wrap leading-relaxed">${escapeHTML(summary)}</pre>`;
+            }
+
+            const modal = document.getElementById('resume-preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function removeResume() {
+            resumeData = null;
+            localStorage.removeItem(STORAGE_KEYS.resume);
+            renderResumeStatus();
+            showToast('Custom resume removed. Reverted to default CV summary.', 'info');
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        // ---------- TYPING EFFECT ----------
+        function initTypingEffect() {
+            const roles = ["AI/ML Engineer", "Data Scientist", "NLP Enthusiast", "Python & SQL Developer", "Power BI & Analytics Specialist"];
+            let rIdx = 0, cIdx = 0, isDeleting = false;
+            const el = document.getElementById('typing-text');
+
+            function tick() {
+                const current = roles[rIdx];
+                if (isDeleting) {
+                    el.textContent = current.substring(0, cIdx--);
+                } else {
+                    el.textContent = current.substring(0, cIdx++);
+                }
+
+                let delay = isDeleting ? 40 : 80;
+                if (!isDeleting && cIdx === current.length + 1) {
+                    delay = 1600;
+                    isDeleting = true;
+                } else if (isDeleting && cIdx === 0) {
+                    isDeleting = false;
+                    rIdx = (rIdx + 1) % roles.length;
+                    delay = 400;
+                }
+                setTimeout(tick, delay);
+            }
+            tick();
+        }
+
+        // ---------- NEURAL NETWORK CANVAS ----------
+        function initNeuralCanvas() {
+            const canvas = document.getElementById('neural-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = canvas.parentElement.offsetWidth;
+                canvas.height = canvas.parentElement.offsetHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const count = Math.min(60, Math.floor(window.innerWidth / 22));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 2 + 1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(34, 211, 238, 0.5)';
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const q = particles[j];
+                        const dist = Math.hypot(p.x - q.x, p.y - q.y);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(q.x, q.y);
+                            ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 130) * 0.22})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // ---------- SCROLL SPY & NAVBAR ----------
+        function initScrollSpy() {
+            const navbar = document.getElementById('navbar');
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('glass', 'border-white/10');
+                } else {
+                    navbar.classList.remove('glass', 'border-white/10');
+                }
+
+                let current = '';
+                sections.forEach(sec => {
+                    const top = sec.offsetTop - 120;
+                    if (window.scrollY >= top) current = sec.getAttribute('id');
+                });
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+                });
+            });
+        }
+
+        // ---------- TOAST & UTILS ----------
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'border-emerald-500/50 text-emerald-300',
+                error: 'border-rose-500/50 text-rose-300',
+                info: 'border-cyan-500/50 text-cyan-300'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                info: 'fa-circle-info text-cyan-400'
+            };
+            const toast = document.createElement('div');
+            toast.className = `glass border ${colors[type]} px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2.5 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-sm"></i><span>${escapeHTML(msg)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(20px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+    </script>
+</body>
+</html>
