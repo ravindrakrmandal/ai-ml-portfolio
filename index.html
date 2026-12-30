@@ -732,9 +732,9 @@
             name: "Ravindra Kumar Mandal",
             bio: "Passionate AI/ML Engineer & Data Scientist turning raw data into actionable intelligence using Python, SQL, Power BI, Machine Learning, and NLP. Building scalable analytical pipelines and predictive models.",
             github: "https://github.com/ravindrakrmandal",
-            linkedin: "https://www.linkedin.com/",
-            email: "ravindra.mandal@example.com",
-            avatar: "https://placehold.co/400x400/111622/22d3ee?text=RKM"
+            linkedin: "https://www.linkedin.com/in/ravindra-kumar-mandal",
+            email: "ravindramandal1601@gmail.com",
+            avatar: "profile.jpg"
         };
 
         const SKILLS_DATA = [
@@ -931,7 +931,12 @@
         let profile = JSON.parse(localStorage.getItem(STORAGE_KEYS.profile)) || { ...DEFAULT_PROFILE };
         let projects = JSON.parse(localStorage.getItem(STORAGE_KEYS.projects)) || JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
         let timeline = JSON.parse(localStorage.getItem(STORAGE_KEYS.timeline)) || JSON.parse(JSON.stringify(DEFAULT_TIMELINE));
-        let resumeData = JSON.parse(localStorage.getItem(STORAGE_KEYS.resume)) || null;
+        let resumeData = JSON.parse(localStorage.getItem(STORAGE_KEYS.resume)) || {
+            type: 'url',
+            name: 'Ravindra_Kumar_Mandal_Resume.pdf',
+            url: 'resume.pdf',
+            updatedAt: 'Live on GitHub'
+        };
         let activeCategory = "All";
         let activeSkillFilter = "";
         let searchQuery = "";
